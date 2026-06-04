@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAVA Estudio — Propuesta COLUN 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Barlow+Condensed:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f4f0;
+    --gray-100: #e8e7e3;
+    --gray-300: #b0afa8;
+    --gray-500: #6e6d66;
+    --gray-700: #2e2d29;
+    --blue: #1a3a6b;
+    --blue-light: #2a5aab;
+    --blue-pale: #d6e4f7;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--white);
+    color: var(--black);
+    overflow-x: hidden;
+    cursor: default;
+  }
+
+  /* ─── NAVBAR ─── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(245,244,240,0.9);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.08);
+  }
+  nav .logo {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 18px; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--black);
+  }
+  nav .meta {
+    font-size: 10px; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--gray-500);
+  }
+
+  /* ─── SECTIONS ─── */
+  section { width: 100%; }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: var(--black);
+    color: var(--white);
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 140px 48px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-line {
+    position: absolute;
+    top: 0; left: 50%;
+    width: 1px; height: 100%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero-video {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center;
+    z-index: 0;
+  }
+  .hero-video-overlay {
+    position: absolute; inset: 0;
+    z-index: 1;
+    background:
+      linear-gradient(to bottom, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.35) 35%, rgba(10,10,10,0.75) 100%);
+  }
+  .hero > div:not([class*="hero-"]),
+  .hero-year { position: relative; z-index: 2; }
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+  .hero-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-300); margin-bottom: 40px;
+    display: flex; align-items: center; gap: 12px;
+    animation: fadeUp 1s ease both;
+  }
+  .hero-label::before {
+    content: ''; display: block;
+    width: 32px; height: 1px; background: var(--gray-500);
+  }
+  .hero-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(52px, 8vw, 112px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+    max-width: 780px;
+    animation: fadeUp 1s 0.1s ease both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--gray-300);
+  }
+  .hero-subtitle {
+    margin-top: 40px;
+    font-size: 14px; line-height: 1.7;
+    color: var(--gray-300); max-width: 440px;
+    animation: fadeUp 1s 0.2s ease both;
+  }
+  .hero-footer {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 32px; margin-top: 80px;
+    animation: fadeUp 1s 0.35s ease both;
+  }
+  .hero-footer-item {
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gray-500);
+  }
+  .hero-year {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 72px; line-height: 1;
+    color: rgba(255,255,255,0.06); letter-spacing: -0.02em;
+    position: absolute; bottom: 40px; right: 48px;
+  }
+
+  /* ─── BIG STATEMENT ─── */
+  .statement {
+    background: var(--white);
+    padding: 140px 48px;
+    overflow: hidden;
+  }
+  .statement-inner {
+    border-top: 1px solid var(--black);
+    padding-top: 48px;
+  }
+  .statement-kicker {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 48px;
+  }
+  .statement-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: clamp(38px, 5.5vw, 80px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    max-width: 900px;
+  }
+  .statement-text .accent {
+    color: var(--gray-500);
+    font-weight: 300;
+  }
+
+  /* ─── DARK STATEMENT ─── */
+  .dark-statement {
+    background: var(--black);
+    color: var(--white);
+    padding: 140px 48px;
+  }
+  .dark-statement .statement-text { color: var(--white); }
+  .dark-statement .statement-text .accent { color: var(--gray-500); }
+  .dark-statement .statement-kicker { color: var(--gray-500); }
+  .dark-statement .statement-inner { border-top-color: rgba(255,255,255,0.12); }
+
+  /* ─── BLUE NOTE ─── */
+  .blue-note {
+    background: var(--blue);
+    color: var(--white);
+    padding: 80px 48px;
+    display: flex; align-items: center; gap: 64px;
+  }
+  .blue-note-icon {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    opacity: 0.5; white-space: nowrap; writing-mode: vertical-lr;
+    transform: rotate(180deg);
+  }
+  .blue-note-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(28px, 4vw, 56px);
+    line-height: 1; letter-spacing: -0.01em; margin-bottom: 16px;
+  }
+  .blue-note-body {
+    font-size: 13px; line-height: 1.8;
+    opacity: 0.75; max-width: 620px;
+  }
+
+  /* ─── SERVICES / TABLE ─── */
+  .services {
+    padding: 120px 48px;
+    background: var(--white);
+  }
+  .section-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-bottom: 1px solid var(--black);
+    padding-bottom: 20px; margin-bottom: 0;
+  }
+  .section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(32px, 4vw, 56px);
+    letter-spacing: -0.01em; line-height: 1;
+  }
+  .section-num {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500);
+  }
+
+  .service-row {
+    display: grid;
+    grid-template-columns: 48px 1fr 140px 140px 160px;
+    gap: 0;
+    border-bottom: 1px solid var(--gray-100);
+    padding: 28px 0;
+    align-items: start;
+    transition: background 0.2s;
+  }
+  .service-row.header {
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gray-500); padding: 16px 0; border-bottom: none;
+  }
+  .service-row.header:hover { background: none; margin: 0; padding: 16px 0; }
+  .service-etapa {
+    font-size: 10px; letter-spacing: 0.15em; color: var(--gray-500);
+    padding-top: 4px;
+  }
+  .service-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 20px; letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .service-desc {
+    font-size: 11px; line-height: 1.6; color: var(--gray-500); margin-top: 6px;
+    font-family: 'DM Mono', monospace;
+  }
+  .service-plazo {
+    font-size: 11px; color: var(--gray-500); line-height: 1.5;
+  }
+  .service-horas {
+    font-size: 11px; color: var(--gray-500);
+  }
+  .service-value {
+    text-align: right;
+  }
+  .service-uf {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 24px; letter-spacing: -0.01em;
+  }
+  .service-clp {
+    font-size: 10px; color: var(--gray-500); margin-top: 2px;
+  }
+
+  /* ─── RANGE TABLE ─── */
+  .ranges {
+    background: var(--gray-700);
+    color: var(--white);
+    padding: 100px 48px;
+  }
+  .ranges .section-title { color: var(--white); }
+  .ranges .section-header { border-bottom-color: rgba(255,255,255,0.12); }
+  .ranges .section-num { color: var(--gray-300); }
+
+  .range-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2px;
+    font-size: 13px;
+  }
+  .range-table th {
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gray-300); font-weight: 400;
+    padding: 16px 0; text-align: left;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .range-table th:not(:first-child) { text-align: right; }
+  .range-table td {
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    vertical-align: top;
+  }
+  .range-table td:not(:first-child) { text-align: right; }
+  .range-table td:first-child {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 20px;
+  }
+  .range-uf {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 18px; display: block;
+  }
+  .range-clp { font-size: 10px; color: var(--gray-300); }
+  .range-convenir { font-size: 11px; color: var(--gray-300); font-style: italic; }
+
+  /* ─── BIG QUOTE ─── */
+  .big-quote {
+    background: var(--white);
+    padding: 160px 48px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+  }
+  .big-quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-style: italic;
+    font-size: clamp(28px, 4.5vw, 64px);
+    line-height: 1.2;
+    max-width: 820px;
+    color: var(--black);
+  }
+  .big-quote-text span { color: var(--gray-300); }
+
+  /* ─── CONDITIONS ─── */
+  .conditions {
+    background: var(--black);
+    color: var(--white);
+    padding: 120px 48px;
+  }
+  .conditions .section-title { color: var(--white); }
+  .conditions .section-header { border-bottom-color: rgba(255,255,255,0.12); }
+  .conditions .section-num { color: var(--gray-300); }
+
+  .cond-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    margin-top: 2px;
+  }
+  .cond-item {
+    background: var(--black);
+    padding: 40px 32px;
+    transition: background 0.25s;
+  }
+  .cond-item:hover { background: var(--gray-700); }
+  .cond-label {
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 12px;
+  }
+  .cond-value {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 18px; line-height: 1.2;
+    color: var(--white);
+  }
+  .cond-note {
+    font-size: 11px; color: var(--gray-500); margin-top: 8px; line-height: 1.6;
+  }
+
+  /* ─── NOTES ─── */
+  .notes {
+    padding: 120px 48px;
+    background: var(--white);
+  }
+  .notes-list {
+    list-style: none; margin-top: 2px;
+  }
+  .notes-item {
+    display: grid; grid-template-columns: 40px 1fr;
+    gap: 24px; align-items: start;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--gray-100);
+    transition: all 0.2s;
+  }
+  .notes-item:hover { transform: translateX(8px); }
+  .notes-num {
+    font-size: 10px; letter-spacing: 0.15em; color: var(--gray-300); padding-top: 3px;
+  }
+  .notes-text {
+    font-size: 14px; line-height: 1.7; color: var(--black);
+  }
+  .notes-text strong { font-weight: 500; }
+
+  /* ─── BLUE HIGHLIGHT NOTE ─── */
+  .blue-highlight {
+    background: var(--blue-pale);
+    border-left: 4px solid var(--blue);
+    padding: 24px 32px;
+    margin: 32px 0;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--blue);
+    border-radius: 0 2px 2px 0;
+  }
+
+  /* ─── ENTREGABLES ─── */
+  .deliverables {
+    background: var(--gray-100);
+    padding: 120px 48px;
+  }
+  .deliv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--black);
+    margin-top: 2px;
+  }
+  .deliv-item {
+    background: var(--gray-100);
+    padding: 32px 24px;
+    transition: background 0.2s;
+  }
+  .deliv-item:hover { background: var(--white); }
+  .deliv-icon {
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 10px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .deliv-icon::before {
+    content: ''; display: block;
+    width: 16px; height: 1px; background: var(--gray-300);
+  }
+  .deliv-name {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 16px; line-height: 1.3;
+  }
+
+  /* ─── CONTACT / FOOTER ─── */
+  .contact {
+    background: var(--black);
+    color: var(--white);
+    padding: 160px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .contact-bg {
+    position: absolute;
+    bottom: -60px; right: -20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: 280px; line-height: 1;
+    color: rgba(255,255,255,0.03);
+    letter-spacing: -0.04em;
+    user-select: none;
+  }
+  .contact-label {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 40px;
+  }
+  .contact-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 6vw, 88px);
+    line-height: 0.95; letter-spacing: -0.02em;
+    margin-bottom: 64px;
+  }
+  .contact-title em { font-style: italic; color: var(--gray-300); }
+  .contact-details {
+    display: flex; gap: 80px; flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 40px;
+  }
+  .contact-item-label {
+    font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 6px;
+  }
+  .contact-item-value {
+    font-size: 14px; color: var(--white);
+  }
+  .contact-footer {
+    margin-top: 80px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 24px;
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gray-700);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s cubic-bezier(.16,1,.3,1), transform 0.8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-bar {
+    position: fixed; top: 0; left: 0; height: 2px;
+    background: var(--black); z-index: 200;
+    width: 0%; transition: width 0.1s linear;
+  }
+
+  /* ─── SEPARATOR ─── */
+  .sep {
+    display: block;
+    width: 100%; height: 1px;
+    background: var(--black);
+    opacity: 0.08;
+  }
+
+  /* ─── PROMO BANNER ─── */
+  .promo-banner {
+    background: var(--black);
+    color: var(--white);
+    padding: 0 48px;
+    display: flex; align-items: stretch;
+    min-height: 220px;
+    overflow: hidden;
+    position: relative;
+  }
+  .promo-banner::before {
+    content: '10%';
+    position: absolute; right: -20px; top: 50%;
+    transform: translateY(-50%);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 320px; line-height: 1;
+    color: rgba(255,255,255,0.03); letter-spacing: -0.05em;
+    user-select: none; pointer-events: none;
+  }
+  .promo-left {
+    border-right: 1px solid rgba(255,255,255,0.1);
+    padding: 48px 56px 48px 0;
+    display: flex; flex-direction: column; justify-content: center;
+    min-width: 260px;
+  }
+  .promo-tag {
+    font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 12px;
+  }
+  .promo-percent {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900; font-size: 96px; line-height: 0.85;
+    letter-spacing: -0.04em; color: var(--white);
+  }
+  .promo-off {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 300; font-size: 32px; letter-spacing: 0.05em;
+    text-transform: uppercase; color: var(--gray-300);
+    margin-top: 4px;
+  }
+  .promo-right {
+    padding: 48px 0 48px 56px;
+    display: flex; flex-direction: column; justify-content: center;
+    gap: 16px; flex: 1;
+  }
+  .promo-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: clamp(22px, 3vw, 38px);
+    line-height: 1.05; letter-spacing: -0.01em;
+  }
+  .promo-desc {
+    font-size: 12px; line-height: 1.7; color: var(--gray-300);
+    max-width: 520px;
+  }
+  .promo-countdown {
+    display: flex; gap: 16px; margin-top: 8px; flex-wrap: wrap;
+  }
+  .countdown-unit {
+    display: flex; flex-direction: column; align-items: center;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px 18px; min-width: 64px;
+  }
+  .countdown-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700; font-size: 32px; line-height: 1;
+    letter-spacing: -0.02em; color: var(--white);
+    transition: all 0.4s;
+  }
+  .countdown-label {
+    font-size: 8px; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gray-500); margin-top: 4px;
+  }
+  .promo-cond {
+    font-size: 10px; color: var(--gray-700); margin-top: 4px;
+    letter-spacing: 0.03em;
+  }
+
+  /* ─── QUALITY SECTION ─── */
+  .quality {
+    background: var(--white);
+    padding: 0;
+    overflow: hidden;
+  }
+  .quality-image-area {
+    width: 100%;
+    min-height: 480px;
+    background: #eceae6;
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .quality-image-area img {
+    width: 100%; height: auto;
+    object-fit: contain; object-position: center;
+    display: block;
+  }
+  .quality-text-area {
+    position: relative;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--white);
+    padding: 100px 48px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .quality-bg-img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover; object-position: center right;
+    z-index: 0;
+  }
+  .quality-bg-overlay {
+    position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(100deg, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.9) 36%, rgba(10,10,10,0.6) 60%, rgba(10,10,10,0.35) 100%);
+  }
+  .quality-text-area > .quality-kicker,
+  .quality-text-area > .quality-headline,
+  .quality-text-area > .quality-sub,
+  .quality-text-area > .quality-stats { position: relative; z-index: 2; }
+  .quality-kicker {
+    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gray-500); margin-bottom: 32px;
+  }
+  .quality-headline {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 900;
+    font-size: clamp(48px, 7vw, 100px);
+    line-height: 0.9; letter-spacing: -0.02em;
+    text-transform: uppercase;
+  }
+  .quality-headline .light { font-weight: 300; color: var(--gray-500); }
+  .quality-sub {
+    font-size: 14px; line-height: 1.7; color: var(--gray-300);
+    max-width: 480px; margin-top: 32px;
+  }
+  .quality-stats {
+    display: flex; gap: 48px; margin-top: 48px;
+    padding-top: 40px; border-top: 1px solid rgba(255,255,255,0.1);
+    flex-wrap: wrap;
+  }
+  .quality-stat-num {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800; font-size: 40px; line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .quality-stat-label {
+    font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--gray-500); margin-top: 4px;
+  }
+
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .hero, .statement, .dark-statement, .blue-note,
+    .services, .ranges, .conditions, .notes,
+    .deliverables, .contact { padding-left: 24px; padding-right: 24px; }
+    .service-row { grid-template-columns: 1fr; gap: 8px; }
+    .service-row.header { display: none; }
+    .service-value { text-align: left; }
+    .cond-grid { grid-template-columns: 1fr 1fr; }
+    .contact-details { gap: 32px; }
+    .range-table { font-size: 11px; }
+    .blue-note { flex-direction: column; gap: 24px; }
+    .blue-note-icon { writing-mode: horizontal-tb; transform: none; }
+    .service-row:hover { margin: 0; padding: 28px 0; }
+    .promo-banner { flex-direction: column; padding: 48px 24px; }
+    .promo-left { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); padding: 0 0 32px 0; }
+    .promo-right { padding: 32px 0 0 0; }
+    .quality-text-area { padding: 64px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <div class="logo">CAVA Estudio</div>
+  <div class="meta">Propuesta comercial · COLUN · 2026</div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <video class="hero-video" autoplay muted loop playsinline>
+    <source src="assets/hero-bg.mp4" type="video/mp4">
+  </video>
+  <div class="hero-video-overlay"></div>
+  <div class="hero-grid-lines" style="z-index:1;"></div>
+  <div class="hero-bg-line" style="z-index:1;"></div>
+  <div>
+    <div class="hero-label">Tarifario 2026 / Packaging &amp; Diseño Gráfico</div>
+    <h1 class="hero-title">Diseño que<br><em>trabaja</em><br>por la marca.</h1>
+    <p class="hero-subtitle">Packaging · Adaptaciones · Originales · 3D · VB Imprenta. Servicios estructurados para marcas de alta exigencia gráfica.</p>
+    <div class="hero-footer">
+      <div class="hero-footer-item">Proveedor: CAVA Estudio</div>
+      <div class="hero-footer-item">Valores en UF + IVA</div>
+      <div class="hero-footer-item">1 UF = $40.661 CLP</div>
+      <div class="hero-footer-item">Validez: 2026</div>
+    </div>
+  </div>
+  <div class="hero-year">2026</div>
+</section>
+
+<!-- STATEMENT 1 -->
+<section class="statement">
+  <div class="statement-inner">
+    <div class="statement-kicker reveal">Acerca de CAVA Estudio</div>
+    <p class="statement-text reveal reveal-delay-1">
+      Experiencia en branding, packaging y comunicación visual<br>
+      <span class="accent">para marcas de consumo, alimentos, bebidas</span><br>
+      y productos de alta exigencia gráfica.
+    </p>
+  </div>
+</section>
+
+<!-- BLUE NOTE 1 -->
+<section class="blue-note reveal">
+  <div class="blue-note-icon">Nota clave</div>
+  <div class="blue-note-content">
+    <div class="blue-note-title">Criterio de valorización</div>
+    <p class="blue-note-body">Cada hora de trabajo especializada equivale a <strong>1 UF</strong>. Los valores se facturan en pesos chilenos según el valor UF vigente al día de emisión de la factura. Atención de lunes a viernes, días hábiles, entre 08:00 y 18:00 hrs.</p>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner reveal">
+  <div class="promo-left">
+    <div class="promo-tag">Oferta por tiempo limitado</div>
+    <div class="promo-percent">10%</div>
+    <div class="promo-off">de descuento</div>
+  </div>
+  <div class="promo-right">
+    <div class="promo-title">Confirma en los próximos<br>7 días hábiles y obtén<br>10% de descuento.</div>
+    <p class="promo-desc">Válido para la contratación de cualquier servicio del tarifario. Descuento aplicado sobre el valor neto total del proyecto aprobado. No acumulable con otras promociones.</p>
+    <div class="promo-countdown" id="countdown">
+      <div class="countdown-unit"><div class="countdown-num" id="cd-days">7</div><div class="countdown-label">Días hábiles</div></div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-hours">--</div><div class="countdown-label">Horas</div></div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-min">--</div><div class="countdown-label">Minutos</div></div>
+      <div class="countdown-unit"><div class="countdown-num" id="cd-sec">--</div><div class="countdown-label">Segundos</div></div>
+    </div>
+    <div class="promo-cond">* Requiere aprobación formal del presupuesto dentro del plazo indicado.</div>
+  </div>
+</section>
+
+<!-- SERVICES TABLE -->
+<section class="services">
+  <div class="section-header reveal">
+    <h2 class="section-title">Tabla tarifaria</h2>
+    <div class="section-num">01 / 05</div>
+  </div>
+
+  <div class="service-row header">
+    <div></div>
+    <div>Servicio</div>
+    <div>Plazo estimado</div>
+    <div>Horas</div>
+    <div style="text-align:right">Valor</div>
+  </div>
+
+  <div class="service-row reveal">
+    <div class="service-etapa">E1</div>
+    <div>
+      <div class="service-name">Diseño complejo</div>
+      <div class="service-desc">Desarrollo desde cero. Nombre, concepto, exploración visual, sistema gráfico. Mínimo tres propuestas.</div>
+    </div>
+    <div class="service-plazo">18–25 días hábiles</div>
+    <div class="service-horas">68 h</div>
+    <div class="service-value">
+      <div class="service-uf">68 UF</div>
+      <div class="service-clp">$3.290.327 c/IVA</div>
+    </div>
+  </div>
+
+  <div class="service-row reveal reveal-delay-1">
+    <div class="service-etapa">E1</div>
+    <div>
+      <div class="service-name">Diseño nuevo</div>
+      <div class="service-desc">Nueva propuesta visual sin naming ni concepto desde cero. Mínimo tres propuestas.</div>
+    </div>
+    <div class="service-plazo">12–18 días hábiles</div>
+    <div class="service-horas">42 h</div>
+    <div class="service-value">
+      <div class="service-uf">42 UF</div>
+      <div class="service-clp">$2.032.261 c/IVA</div>
+    </div>
+  </div>
+
+  <div class="service-row reveal reveal-delay-2">
+    <div class="service-etapa">E1</div>
+    <div>
+      <div class="service-name">Extensión de línea</div>
+      <div class="service-desc">Nuevo producto desde marca o línea existente. Mantiene coherencia visual de familia.</div>
+    </div>
+    <div class="service-plazo">8–12 días hábiles</div>
+    <div class="service-horas">26 h</div>
+    <div class="service-value">
+      <div class="service-uf">26 UF</div>
+      <div class="service-clp">$1.258.066 c/IVA</div>
+    </div>
+  </div>
+
+  <div class="service-row reveal reveal-delay-3">
+    <div class="service-etapa">E1</div>
+    <div>
+      <div class="service-name">Ajuste diseño simple</div>
+      <div class="service-desc">Cambios acotados: logo, colores, textos, sellos, llamados o ajustes gráficos menores.</div>
+    </div>
+    <div class="service-plazo">4–7 días hábiles</div>
+    <div class="service-horas">12 h</div>
+    <div class="service-value">
+      <div class="service-uf">12 UF</div>
+      <div class="service-clp">$580.646 c/IVA</div>
+    </div>
+  </div>
+
+  <div class="service-row reveal">
+    <div class="service-etapa">E2</div>
+    <div>
+      <div class="service-name">Adaptación a variedades</div>
+      <div class="service-desc">Aplicación del diseño madre a distintos sabores, formatos, gramajes o medidas por SKU.</div>
+    </div>
+    <div class="service-plazo">3–5 días / SKU</div>
+    <div class="service-horas">8 h / SKU</div>
+    <div class="service-value">
+      <div class="service-uf">8 UF / SKU</div>
+      <div class="service-clp">$387.097 c/IVA</div>
+    </div>
+  </div>
+
+  <div class="service-row reveal reveal-delay-1">
+    <div class="service-etapa">E3</div>
+    <div>
+      <div class="service-name">Diseño de originales</div>
+      <div class="service-desc">Plano abierto final. Revisión de troquel, sangrías, márgenes y preparación técnica para imprenta.</div>
+    </div>
+    <div class="service-plazo">4–7 días / SKU</div>
+    <div class="service-horas">9 h / SKU</div>
+    <div class="service-value">
+      <div class="service-uf">9 UF / SKU</div>
+      <div class="service-clp">$435.484 c/IVA</div>
+    </div>
+  </div>
+
+  <div class="service-row reveal reveal-delay-2">
+    <div class="service-etapa">E4</div>
+    <div>
+      <div class="service-name">3D</div>
+      <div class="service-desc">Hasta 7 vistas 3D de una misma medida o formato de envase por SKU.</div>
+    </div>
+    <div class="service-plazo">5–8 días / SKU</div>
+    <div class="service-horas">14 h / SKU</div>
+    <div class="service-value">
+      <div class="service-uf">14 UF / SKU</div>
+      <div class="service-clp">$677.420 c/IVA</div>
+    </div>
+  </div>
+
+  <div class="service-row reveal reveal-delay-3">
+    <div class="service-etapa">E5</div>
+    <div>
+      <div class="service-name">VB Imprenta</div>
+      <div class="service-desc">Revisión presencial o remota. Observaciones técnicas y acompañamiento para visto bueno final. Santiago y alrededores hasta 100 km.</div>
+    </div>
+    <div class="service-plazo">1 jornada + obs.</div>
+    <div class="service-horas">5 h / jornada</div>
+    <div class="service-value">
+      <div class="service-uf">5 UF / jornada</div>
+      <div class="service-clp">$241.936 c/IVA</div>
+    </div>
+  </div>
+</section>
+
+<!-- DARK STATEMENT -->
+<section class="dark-statement">
+  <div class="statement-inner">
+    <div class="statement-kicker reveal">¿Por qué trabajar con CAVA?</div>
+    <p class="statement-text reveal reveal-delay-1">
+      Iteraciones <span class="accent">ilimitadas</span><br>
+      dentro del alcance.<br>
+      <span class="accent">Sin sorpresas.</span>
+    </p>
+  </div>
+</section>
+
+<!-- RANGES -->
+<section class="ranges">
+  <div class="section-header reveal">
+    <h2 class="section-title">Rangos por cantidad de SKUs</h2>
+    <div class="section-num">02 / 05</div>
+  </div>
+  <table class="range-table reveal reveal-delay-1">
+    <thead>
+      <tr>
+        <th>Cantidad de SKUs</th>
+        <th>Adaptación</th>
+        <th>Originales</th>
+        <th>3D</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>1 SKU</td>
+        <td><span class="range-uf">8 UF</span><span class="range-clp">$325.292 neto</span></td>
+        <td><span class="range-uf">9 UF</span><span class="range-clp">$365.953 neto</span></td>
+        <td><span class="range-uf">14 UF</span><span class="range-clp">$569.261 neto</span></td>
+      </tr>
+      <tr>
+        <td>2 a 4 SKUs</td>
+        <td><span class="range-uf">7,5 UF</span><span class="range-clp">$304.961 neto / SKU</span></td>
+        <td><span class="range-uf">8,5 UF</span><span class="range-clp">$345.623 neto / SKU</span></td>
+        <td><span class="range-uf">13 UF</span><span class="range-clp">$528.599 neto / SKU</span></td>
+      </tr>
+      <tr>
+        <td>5 a 8 SKUs</td>
+        <td><span class="range-uf">7 UF</span><span class="range-clp">$284.630 neto / SKU</span></td>
+        <td><span class="range-uf">8 UF</span><span class="range-clp">$325.292 neto / SKU</span></td>
+        <td><span class="range-uf">12 UF</span><span class="range-clp">$487.938 neto / SKU</span></td>
+      </tr>
+      <tr>
+        <td>9 o más SKUs</td>
+        <td><span class="range-convenir">A convenir</span></td>
+        <td><span class="range-convenir">A convenir</span></td>
+        <td><span class="range-convenir">A convenir</span></td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- QUALITY SECTION -->
+<section class="quality">
+  <div class="quality-image-area">
+    <img src="assets/packaging-coquimbo.png" alt="Desglose de packaging — lata Coquimbo Unido 473 ml">
+  </div>
+  <div class="quality-text-area">
+    <img class="quality-bg-img" src="assets/gondola.png" alt="Lata Coquimbo Unido destacada en góndola">
+    <div class="quality-bg-overlay"></div>
+    <div class="quality-kicker reveal">Estándar CAVA</div>
+    <h2 class="quality-headline reveal reveal-delay-1">
+      Calidad<br>
+      <span class="light">que se</span><br>
+      ve en góndola.
+    </h2>
+    <p class="quality-sub reveal reveal-delay-2">El packaging no es un costo. Es la única pieza de comunicación que siempre está presente en el punto de venta. Diseñamos con exigencia técnica y criterio estratégico para que cada producto de COLUN compita con ventaja.</p>
+    <div class="quality-stats reveal reveal-delay-3">
+      <div>
+        <div class="quality-stat-num">100%</div>
+        <div class="quality-stat-label">Archivos listos<br>para imprenta</div>
+      </div>
+      <div>
+        <div class="quality-stat-num">+3</div>
+        <div class="quality-stat-label">Propuestas visuales<br>por proyecto</div>
+      </div>
+      <div>
+        <div class="quality-stat-num">7</div>
+        <div class="quality-stat-label">Vistas 3D<br>por SKU</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BIG QUOTE -->
+<section class="big-quote">
+  <p class="big-quote-text reveal">
+    "El diseño es el único punto de contacto<br>que ocurre <span>antes de que el cliente</span><br>tome la decisión de compra."
+  </p>
+</section>
+
+<!-- CONDITIONS -->
+<section class="conditions">
+  <div class="section-header reveal">
+    <h2 class="section-title">Condiciones comerciales</h2>
+    <div class="section-num">03 / 05</div>
+  </div>
+  <div class="cond-grid">
+    <div class="cond-item reveal">
+      <div class="cond-label">Forma de pago</div>
+      <div class="cond-value">50% inicio · 50% entrega</div>
+      <div class="cond-note">Abono al inicio del proyecto, saldo contra entrega de archivos finales o cierre de etapa.</div>
+    </div>
+    <div class="cond-item reveal reveal-delay-1">
+      <div class="cond-label">Inicio del proyecto</div>
+      <div class="cond-value">Contra brief + abono</div>
+      <div class="cond-note">Requiere aprobación formal, brief, materiales técnicos, acuerdo de confidencialidad y pago del abono.</div>
+    </div>
+    <div class="cond-item reveal reveal-delay-2">
+      <div class="cond-label">Confidencialidad</div>
+      <div class="cond-value">Acuerdo disponible</div>
+      <div class="cond-note">CAVA Estudio está disponible para firmar el acuerdo requerido previo a cualquier actividad del proyecto.</div>
+    </div>
+    <div class="cond-item reveal">
+      <div class="cond-label">Plazos</div>
+      <div class="cond-value">Desde recepción completa</div>
+      <div class="cond-note">Comienzan desde la recepción completa de información, archivos base, textos y pago del abono.</div>
+    </div>
+    <div class="cond-item reveal reveal-delay-1">
+      <div class="cond-label">Reuniones</div>
+      <div class="cond-value">Remotas incluidas</div>
+      <div class="cond-note">Reuniones remotas dentro del proceso y horario de atención. Presenciales según disponibilidad.</div>
+    </div>
+    <div class="cond-item reveal reveal-delay-2">
+      <div class="cond-label">Urgencias</div>
+      <div class="cond-value">Recargo por prioridad</div>
+      <div class="cond-note">Solicitudes fuera de plazo, horario o en fines de semana pueden considerar recargo por urgencia.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLUE NOTE 2 -->
+<section class="blue-note reveal" style="margin-top:0;">
+  <div class="blue-note-icon">Iteraciones</div>
+  <div class="blue-note-content">
+    <div class="blue-note-title">Iteraciones ilimitadas dentro del alcance</div>
+    <p class="blue-note-body">La propuesta contempla iteraciones ilimitadas dentro del alcance aprobado: brief, ruta creativa, formato, SKU y concepto visual seleccionado. No aplica a cambios de concepto, nuevos SKUs, nuevos formatos, modificaciones legales tardías ni rediseños completos posteriores a aprobación.</p>
+  </div>
+</section>
+
+<!-- NOTES -->
+<section class="notes">
+  <div class="section-header reveal">
+    <h2 class="section-title">Notas de protección</h2>
+    <div class="section-num">04 / 05</div>
+  </div>
+  <ul class="notes-list">
+    <li class="notes-item reveal">
+      <div class="notes-num">01</div>
+      <div class="notes-text"><strong>Naming:</strong> La creación de nombre en Diseño complejo es una propuesta creativa y estratégica. No incluye revisión legal, búsqueda de disponibilidad, registro de marca, gestión INAPI ni validación jurídica.</div>
+    </li>
+    <li class="notes-item reveal reveal-delay-1">
+      <div class="notes-num">02</div>
+      <div class="notes-text"><strong>Maquetas e impresos:</strong> Las maquetas digitales referenciales están incluidas cuando correspondan. Maquetas físicas, impresos, pruebas de materialidad, muestras o despachos son costos adicionales.</div>
+    </li>
+    <li class="notes-item reveal reveal-delay-2">
+      <div class="notes-num">03</div>
+      <div class="notes-text"><strong>3D:</strong> Hasta siete vistas por SKU sobre una misma medida o formato de envase. No considera siete medidas distintas ni siete estructuras diferentes.</div>
+    </li>
+    <li class="notes-item reveal">
+      <div class="notes-num">04</div>
+      <div class="notes-text"><strong>VB Imprenta:</strong> Jornada base incluye desplazamiento dentro de Santiago hasta 100 km. Fuera de ese radio, gastos de viaje se cotizan aparte.</div>
+    </li>
+    <li class="notes-item reveal reveal-delay-1">
+      <div class="notes-num">05</div>
+      <div class="notes-text"><strong>Información técnica:</strong> La compañía debe entregar previamente validada toda la información legal, regulatoria, nutricional y técnica necesaria para el desarrollo del proyecto.</div>
+    </li>
+    <li class="notes-item reveal reveal-delay-2">
+      <div class="notes-num">06</div>
+      <div class="notes-text"><strong>Cambios post-originales:</strong> Modificaciones solicitadas después de la preparación de originales que impliquen rehacer archivos podrán cotizarse adicionalmente.</div>
+    </li>
+  </ul>
+</section>
+
+<!-- DELIVERABLES -->
+<section class="deliverables">
+  <div class="section-header reveal">
+    <h2 class="section-title">Entregables generales</h2>
+    <div class="section-num">05 / 05</div>
+  </div>
+  <div class="deliv-grid">
+    <div class="deliv-item reveal"><div class="deliv-icon">01</div><div class="deliv-name">Presentación PDF con propuestas de diseño</div></div>
+    <div class="deliv-item reveal reveal-delay-1"><div class="deliv-icon">02</div><div class="deliv-name">Mínimo 3 propuestas visuales (Etapa 1)</div></div>
+    <div class="deliv-item reveal reveal-delay-2"><div class="deliv-icon">03</div><div class="deliv-name">Mockups digitales referenciales</div></div>
+    <div class="deliv-item reveal"><div class="deliv-icon">04</div><div class="deliv-name">Diseño madre aprobado</div></div>
+    <div class="deliv-item reveal reveal-delay-1"><div class="deliv-icon">05</div><div class="deliv-name">Adaptaciones por SKU</div></div>
+    <div class="deliv-item reveal reveal-delay-2"><div class="deliv-icon">06</div><div class="deliv-name">Archivos finales para imprenta</div></div>
+    <div class="deliv-item reveal"><div class="deliv-icon">07</div><div class="deliv-name">Plano abierto final</div></div>
+    <div class="deliv-item reveal reveal-delay-1"><div class="deliv-icon">08</div><div class="deliv-name">PDF trazado en alta resolución</div></div>
+    <div class="deliv-item reveal reveal-delay-2"><div class="deliv-icon">09</div><div class="deliv-name">Archivo editable empaquetado</div></div>
+    <div class="deliv-item reveal"><div class="deliv-icon">10</div><div class="deliv-name">Renders 3D en JPG o PNG</div></div>
+    <div class="deliv-item reveal reveal-delay-1"><div class="deliv-icon">11</div><div class="deliv-name">Hasta 7 vistas 3D por SKU</div></div>
+    <div class="deliv-item reveal reveal-delay-2"><div class="deliv-icon">12</div><div class="deliv-name">Informe de observaciones de imprenta</div></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="contact-bg">CAVA</div>
+  <div class="contact-label reveal">Inicio de proyecto</div>
+  <h2 class="contact-title reveal reveal-delay-1">Listos para<br><em>comenzar.</em></h2>
+  <div class="contact-details reveal reveal-delay-2">
+    <div>
+      <div class="contact-item-label">Estudio</div>
+      <div class="contact-item-value">CAVA Estudio</div>
+    </div>
+    <div>
+      <div class="contact-item-label">Contacto</div>
+      <div class="contact-item-value">Alexis Lazcano</div>
+    </div>
+    <div>
+      <div class="contact-item-label">Teléfono</div>
+      <div class="contact-item-value">+56 9 3958 2076</div>
+    </div>
+    <div>
+      <div class="contact-item-label">Web</div>
+      <div class="contact-item-value">www.cavaestudio.cl</div>
+    </div>
+    <div>
+      <div class="contact-item-label">Horario</div>
+      <div class="contact-item-value">Lun–Vie 08:00–18:00</div>
+    </div>
+  </div>
+  <div class="contact-footer reveal">
+    <span>CAVA Estudio · Branding · Packaging · Diseño Estratégico</span>
+    <span>Tarifario 2026</span>
+  </div>
+</section>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (window.scrollY / h * 100) + '%';
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => io.observe(el));
+
+  // Countdown — 7 business days from first load (stored in localStorage)
+  (function() {
+    const BUSINESS_DAYS = 7;
+    const key = 'cava_colun_promo_deadline';
+    let deadline = localStorage.getItem(key);
+    if (!deadline) {
+      const d = new Date();
+      d.setTime(d.getTime() + BUSINESS_DAYS * 24 * 60 * 60 * 1000);
+      deadline = d.toISOString();
+      try { localStorage.setItem(key, deadline); } catch(e){}
+    }
+    const target = new Date(deadline).getTime();
+    function pad(n){ return String(n).padStart(2,'0'); }
+    function tick() {
+      const now = Date.now();
+      const diff = target - now;
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-min').textContent = '00';
+        document.getElementById('cd-sec').textContent = '00';
+        return;
+      }
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000) / 60000);
+      const secs  = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent  = pad(days);
+      document.getElementById('cd-hours').textContent = pad(hours);
+      document.getElementById('cd-min').textContent   = pad(mins);
+      document.getElementById('cd-sec').textContent   = pad(secs);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+
+  // Service row hover effect
+  document.querySelectorAll('.service-row:not(.header)').forEach(row => {
+    row.addEventListener('mouseenter', () => {
+      row.style.paddingLeft = '48px';
+      row.style.paddingRight = '48px';
+      row.style.marginLeft = '-48px';
+      row.style.marginRight = '-48px';
+      row.style.background = 'var(--gray-100)';
+    });
+    row.addEventListener('mouseleave', () => {
+      row.style.paddingLeft = '';
+      row.style.paddingRight = '';
+      row.style.marginLeft = '';
+      row.style.marginRight = '';
+      row.style.background = '';
+    });
+  });
+</script>
+</body>
+</html>
